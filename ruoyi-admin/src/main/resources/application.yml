@@ -129,10 +129,14 @@ springdoc:
       display-name: '测试模块'
       paths-to-match: '/**'
       packages-to-scan: com.ruoyi.web.controller.tool
-    - group: 'business'
-      display-name: '业务模块'
+    - group: 'admin'
+      display-name: '管理后台'
       paths-to-match: '/**'
-      packages-to-scan: com.ruoyi.business.controller
+      packages-to-scan: com.ruoyi.business.controller.admin
+    - group: 'app'
+      display-name: '用户端'
+      paths-to-match: '/**'
+      packages-to-scan: com.ruoyi.business.controller.app
 
 # 防盗链配置
 referer:

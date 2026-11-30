@@ -1,4 +1,4 @@
-package com.ruoyi.business.controller;
+package com.ruoyi.business.controller.admin;
 
 import java.util.List;
 import jakarta.servlet.http.HttpServletResponse;

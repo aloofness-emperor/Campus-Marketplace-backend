@@ -64,4 +64,20 @@ public interface BizProductMapper
      * @return 结果
      */
     public int deleteBizProductByIds(@Param("ids") Long[] ids, @Param("updateBy") String updateBy);
+
+    /**
+     * 下单时锁定商品（仅在售 -> 已售出）
+     *
+     * @param id 商品主键
+     * @return 影响行数，0 表示已被其他订单锁定
+     */
+    public int reserveProduct(@Param("id") Long id);
+
+    /**
+     * 取消订单时释放商品（已售出 -> 在售）
+     *
+     * @param id 商品主键
+     * @return 影响行数
+     */
+    public int releaseProduct(@Param("id") Long id);
 }
