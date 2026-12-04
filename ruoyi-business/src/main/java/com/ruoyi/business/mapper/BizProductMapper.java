@@ -80,4 +80,20 @@ public interface BizProductMapper
      * @return 影响行数
      */
     public int releaseProduct(@Param("id") Long id);
+
+    /**
+     * 查询用户收藏的商品
+     *
+     * @param userId 用户ID
+     * @return 商品集合
+     */
+    public List<BizProduct> selectFavoriteProductsByUserId(@Param("userId") Long userId);
+
+    /**
+     * 浏览量 +1
+     *
+     * @param id 商品ID
+     * @return 结果
+     */
+    public int incrementViewCount(@Param("id") Long id);
 }

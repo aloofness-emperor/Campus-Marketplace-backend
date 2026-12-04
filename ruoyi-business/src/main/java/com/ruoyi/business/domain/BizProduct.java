@@ -101,6 +101,10 @@ public class BizProduct extends BaseEntity
     @Excel(name = "分类")
     private String categoryName;
 
+    /** 卖家昵称（关联查询字段） */
+    @Excel(name = "卖家")
+    private String sellerName;
+
     public void setId(Long id)
     {
         this.id = id;
@@ -261,6 +265,16 @@ public class BizProduct extends BaseEntity
         this.categoryName = categoryName;
     }
 
+    public String getSellerName()
+    {
+        return sellerName;
+    }
+
+    public void setSellerName(String sellerName)
+    {
+        this.sellerName = sellerName;
+    }
+
     @Override
     public String toString()
     {
@@ -280,6 +294,7 @@ public class BizProduct extends BaseEntity
             .append("viewCount", getViewCount())
             .append("campusName", getCampusName())
             .append("categoryName", getCategoryName())
+            .append("sellerName", getSellerName())
             .append("createBy", getCreateBy())
             .append("createTime", getCreateTime())
             .append("updateBy", getUpdateBy())

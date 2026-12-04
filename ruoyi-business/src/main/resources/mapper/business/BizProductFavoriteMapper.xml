@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.business.mapper.BizProductFavoriteMapper">
+
+    <insert id="insertFavorite" parameterType="BizProductFavorite">
+        insert ignore into biz_product_favorite (user_id, product_id, create_time)
+        values (#{userId}, #{productId}, sysdate())
+    </insert>
+
+    <delete id="deleteByUserAndProduct">
+        delete from biz_product_favorite where user_id = #{userId} and product_id = #{productId}
+    </delete>
+
+    <select id="countByUserAndProduct" resultType="int">
+        select count(1) from biz_product_favorite where user_id = #{userId} and product_id = #{productId}
+    </select>
+</mapper>

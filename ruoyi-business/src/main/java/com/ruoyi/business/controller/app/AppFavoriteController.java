@@ -1,23 +1,49 @@
 package com.ruoyi.business.controller.app;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.ruoyi.business.service.app.IAppFavoriteService;
+import com.ruoyi.common.annotation.RepeatSubmit;
+import com.ruoyi.common.core.controller.BaseController;
+import com.ruoyi.common.core.domain.AjaxResult;
 
 /**
- * C端商品收藏接口（骨架）
- *
- * 建议接口：
- * - GET    /app/favorite/list          我的收藏（登录）
- * - POST   /app/favorite/{productId}   收藏（登录）
- * - DELETE /app/favorite/{productId}   取消收藏（登录）
- *
- * 注意：
- * 1. user_id 取当前用户，不能由前端传。
- * 2. (user_id, product_id) 需要唯一约束，避免重复收藏。
+ * C端商品收藏接口
  */
 @RestController
 @RequestMapping("/app/favorite")
-public class AppFavoriteController
+public class AppFavoriteController extends BaseController
 {
-    // TODO 收藏列表、收藏、取消收藏
+    @Autowired
+    private IAppFavoriteService appFavoriteService;
+
+    @GetMapping("/list")
+    public AjaxResult list()
+    {
+        return success(appFavoriteService.list());
+    }
+
+    @RepeatSubmit
+    @PostMapping("/{productId}")
+    public AjaxResult add(@PathVariable("productId") Long productId)
+    {
+        return toAjax(appFavoriteService.add(productId));
+    }
+
+    @DeleteMapping("/{productId}")
+    public AjaxResult remove(@PathVariable("productId") Long productId)
+    {
+        return toAjax(appFavoriteService.remove(productId));
+    }
+
+    @GetMapping("/{productId}/count")
+    public AjaxResult count(@PathVariable("productId") Long productId)
+    {
+        return success(appFavoriteService.count(productId));
+    }
 }

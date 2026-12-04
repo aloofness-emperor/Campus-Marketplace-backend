@@ -26,6 +26,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="delFlag"       column="del_flag"       />
         <result property="campusName"    column="campus_name"    />
         <result property="categoryName"  column="category_name"  />
+        <result property="sellerName"    column="seller_name"    />
     </resultMap>
 
     <sql id="selectBizProductVo">
@@ -34,10 +35,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                p.view_count, p.create_by, p.create_time, p.update_by, p.update_time,
                p.remark, p.del_flag,
                c.name as campus_name,
-               pc.name as category_name
+               pc.name as category_name,
+               u.nick_name as seller_name
         from biz_product p
         left join biz_campus c on c.id = p.campus_id
         left join biz_product_category pc on pc.id = p.category_id
+        left join sys_user u on u.user_id = p.seller_id
     </sql>
 
     <select id="selectBizProductList" parameterType="BizProduct" resultMap="BizProductResult">
@@ -133,6 +136,19 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="remark != null">remark = #{remark},</if>
         </trim>
+        where id = #{id} and del_flag = 0
+    </update>
+
+    <select id="selectFavoriteProductsByUserId" resultMap="BizProductResult">
+        <include refid="selectBizProductVo"/>
+        inner join biz_product_favorite f on f.product_id = p.id
+        where f.user_id = #{userId} and p.del_flag = 0
+        order by f.create_time desc
+    </select>
+
+    <update id="incrementViewCount">
+        update biz_product
+        set view_count = view_count + 1
         where id = #{id} and del_flag = 0
     </update>
 

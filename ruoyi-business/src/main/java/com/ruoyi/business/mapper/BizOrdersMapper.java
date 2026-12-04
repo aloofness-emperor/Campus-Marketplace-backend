@@ -68,4 +68,13 @@ public interface BizOrdersMapper
      * @return 数量
      */
     public int countActiveOrdersByProductId(@Param("productId") Long productId, @Param("excludeId") Long excludeId);
+
+    /**
+     * 统计买家对某商品的已完成订单数量（用于评论资格校验）
+     *
+     * @param buyerId 买家ID
+     * @param productId 商品ID
+     * @return 数量
+     */
+    public int countCompletedOrderByBuyerAndProduct(@Param("buyerId") Long buyerId, @Param("productId") Long productId);
 }

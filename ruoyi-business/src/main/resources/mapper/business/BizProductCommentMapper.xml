@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.business.mapper.BizProductCommentMapper">
+
+    <resultMap type="BizProductComment" id="BizProductCommentResult">
+        <id     property="id"            column="id"             />
+        <result property="productId"     column="product_id"     />
+        <result property="userId"        column="user_id"        />
+        <result property="content"       column="content"        />
+        <result property="parentId"      column="parent_id"      />
+        <result property="replyUserId"   column="reply_user_id"  />
+        <result property="createBy"      column="create_by"      />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"      column="update_by"      />
+        <result property="updateTime"    column="update_time"    />
+        <result property="delFlag"       column="del_flag"       />
+        <result property="userName"      column="user_name"      />
+        <result property="avatar"        column="avatar"         />
+        <result property="replyUserName" column="reply_user_name"/>
+    </resultMap>
+
+    <select id="selectByProductId" parameterType="Long" resultMap="BizProductCommentResult">
+        select c.id, c.product_id, c.user_id, c.content, c.parent_id, c.reply_user_id,
+               c.create_by, c.create_time, c.update_by, c.update_time, c.del_flag,
+               u.nick_name as user_name,
+               u.avatar as avatar,
+               ru.nick_name as reply_user_name
+        from biz_product_comment c
+        left join sys_user u on u.user_id = c.user_id
+        left join sys_user ru on ru.user_id = c.reply_user_id
+        where c.product_id = #{productId} and c.del_flag = 0
+        order by c.create_time asc, c.id asc
+    </select>
+
+    <select id="selectById" parameterType="Long" resultMap="BizProductCommentResult">
+        select id, product_id, user_id, content, parent_id, reply_user_id,
+               create_by, create_time, update_by, update_time, del_flag
+        from biz_product_comment
+        where id = #{id} and del_flag = 0
+    </select>
+
+    <insert id="insertComment" parameterType="BizProductComment" useGeneratedKeys="true" keyProperty="id">
+        insert into biz_product_comment
+            (product_id, user_id, content, parent_id, reply_user_id, create_by, create_time, del_flag)
+        values
+            (#{productId}, #{userId}, #{content}, #{parentId}, #{replyUserId}, #{createBy}, sysdate(), 0)
+    </insert>
+
+    <update id="deleteById">
+        update biz_product_comment
+        set del_flag = 1, update_time = sysdate()
+        where id = #{id} and user_id = #{userId} and del_flag = 0
+    </update>
+
+    <select id="countTopLevelByUserAndProduct" resultType="int">
+        select count(1)
+        from biz_product_comment
+        where user_id = #{userId} and product_id = #{productId} and parent_id = 0 and del_flag = 0
+    </select>
+</mapper>

@@ -1,21 +1,43 @@
 package com.ruoyi.business.controller.app;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.ruoyi.business.domain.BizNotice;
+import com.ruoyi.business.service.app.IAppCommonService;
+import com.ruoyi.common.annotation.Anonymous;
+import com.ruoyi.common.core.controller.BaseController;
+import com.ruoyi.common.core.domain.AjaxResult;
 
 /**
- * C端公共数据接口（骨架）
- *
- * 建议接口：
- * - GET /app/common/campus     启用校区列表（@Anonymous）
- * - GET /app/common/category   启用分类树（@Anonymous）
- * - GET /app/common/notice     公告列表（@Anonymous）
- *
- * 这些数据可以复用后台 Mapper，但 C端只查 status=1、del_flag=0。
+ * C端公共数据接口
  */
 @RestController
 @RequestMapping("/app/common")
-public class AppCommonController
+public class AppCommonController extends BaseController
 {
-    // TODO 校区、分类、公告
+    @Autowired
+    private IAppCommonService appCommonService;
+
+    @Anonymous
+    @GetMapping("/campus")
+    public AjaxResult campus()
+    {
+        return success(appCommonService.selectCampusList());
+    }
+
+    @Anonymous
+    @GetMapping("/category")
+    public AjaxResult category()
+    {
+        return success(appCommonService.selectCategoryTree());
+    }
+
+    @Anonymous
+    @GetMapping("/notice")
+    public AjaxResult notice(BizNotice query)
+    {
+        return success(appCommonService.selectNoticeList(query));
+    }
 }

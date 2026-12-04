@@ -1,24 +1,49 @@
 package com.ruoyi.business.controller.app;
 
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.ruoyi.business.domain.dto.app.AppCommentDTO;
+import com.ruoyi.business.service.app.IAppCommentService;
+import com.ruoyi.common.annotation.Anonymous;
+import com.ruoyi.common.annotation.RepeatSubmit;
+import com.ruoyi.common.core.controller.BaseController;
+import com.ruoyi.common.core.domain.AjaxResult;
 
 /**
- * C端商品评论接口（骨架）
- *
- * 建议接口：
- * - GET  /app/comment/list?productId=  商品评论（@Anonymous）
- * - POST /app/comment                  发表评论（登录，必须校验订单已完成）
- * - DELETE /app/comment/{id}           删除自己的评论（登录）
- *
- * 注意：
- * 1. 评论必须绑定 order_id，避免未购买也能评价。
- * 2. user_id 取当前用户，不能由前端传。
- * 3. 同一订单只允许评价一次。
+ * C端商品评论接口
  */
 @RestController
 @RequestMapping("/app/comment")
-public class AppCommentController
+public class AppCommentController extends BaseController
 {
-    // TODO 评论列表、发表评论、删除评论
+    @Autowired
+    private IAppCommentService appCommentService;
+
+    @Anonymous
+    @GetMapping("/list")
+    public AjaxResult list(@RequestParam("productId") Long productId)
+    {
+        return success(appCommentService.list(productId));
+    }
+
+    @RepeatSubmit
+    @PostMapping
+    public AjaxResult add(@Valid @RequestBody AppCommentDTO dto)
+    {
+        return success(appCommentService.add(dto));
+    }
+
+    @DeleteMapping("/{id}")
+    public AjaxResult delete(@PathVariable("id") Long id)
+    {
+        return toAjax(appCommentService.delete(id));
+    }
 }
